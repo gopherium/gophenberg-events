@@ -1,0 +1,6 @@
+github.com/gopherium/framework/pluginkit v0.13.1-0.20261129234023-467ebce264fe h1:kgHazdKsYCjmlfUVvG0zlUNouGihwRorxKAkTsmn/Zo=
+github.com/gopherium/framework/pluginkit v0.13.1-0.20261129234023-467ebce264fe/go.mod h1:8ruHaYkA80It7CN0/UxZxJTrdAds9DUDOwqOB7Td49g=
+github.com/gopherium/gophenberg/sdk v0.6.1-0.20261229001908-d58e12c432f3 h1:/x5fCoJcccG72QVHUxL26WTk4l9bp2tF7u0OGbtt7Ds=
+github.com/gopherium/gophenberg/sdk v0.6.1-0.20261229001908-d58e12c432f3/go.mod h1:prwKU9NYhHCKItNerpqIoPtM/0UkoEe0vUhu05r6KtA=
+github.com/gopherium/gophenberg/sdk/sdktest v0.0.0-20261229001908-d58e12c432f3 h1:QkHP94Tf+XRT9vI0pYBseyntt2VnoBiN8RBoLTsHY3I=
+github.com/gopherium/gophenberg/sdk/sdktest v0.0.0-20261229001908-d58e12c432f3/go.mod h1:a4J5ir6XkXDJ/+EX1D0h4LV3NmtMmJ6c8c7h+5cjhAA=
