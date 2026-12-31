@@ -24,6 +24,47 @@ jobs:
       - name: The tests cover every statement
         run: go tool cover -func=cover.out | awk '{ print } $1 == "total:" { total = $NF } END { exit total != "100.0%" }'
 
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: events
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: gopherium/gophenberg
+          path: gophenberg
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: gophenberg/go.mod
+          cache-dependency-path: gophenberg/go.sum
+      - run: go build -o "$RUNNER_TEMP/gophenberg" ./cmd/gophenberg
+        working-directory: gophenberg
+      - name: A site still has the reserved seats after a restart
+        working-directory: events
+        env:
+          RESERVATIONS: http://localhost:8081/api/plugins/events/reservations
+        run: |
+          start_site() {
+            "$RUNNER_TEMP/gophenberg" dev -core ../gophenberg &
+            site=$!
+            curl -fs -o /dev/null --retry 300 --retry-delay 1 --retry-all-errors "$RESERVATIONS?event=gophercon"
+          }
+          stop_site() {
+            kill "$site"
+            wait "$site"
+          }
+          start_site
+          curl -fsS -H 'Content-Type: application/json' -d '{"event":"gophercon","seats":3}' "$RESERVATIONS"
+          stop_site
+          start_site
+          total=$(curl -fsS "$RESERVATIONS?event=gophercon")
+          stop_site
+          echo "$total"
+          test "$total" = '{"event":"gophercon","seats":3}'
+
   lint:
     runs-on: ubuntu-latest
     steps:
