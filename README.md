@@ -19,25 +19,33 @@ to write yours. The code is in `events.go`, and the one table is in
 ## Try it
 
 The plugin needs a Gophenberg newer than v0.21.0, such as its `main`
-branch. Version 0.21.0 never creates the plugin's table, so each
-request answers 500.
-
-No release of Gophenberg can install a plugin yet, so its `main`
-branch holds a copy of this one for development. You need Go and
-Docker. Do step 1 of
-[local development](https://docs.gophenberg.org/start/local-development/),
-then start a site with the plugin in the same folder:
+branch. Build that one with Go, Node 26 and pnpm:
 
 ```sh
-make serve-examples
+git clone https://github.com/gopherium/gophenberg.git ~/gophenberg
+cd ~/gophenberg
+pnpm install
+make build-release
 ```
 
-[Try the example](https://github.com/gopherium/gophenberg/blob/main/docs/src/content/docs/extending/plugin-tables.md#try-the-example)
-says what you see then.
+Then get this plugin and start a site with it:
+
+```sh
+git clone https://github.com/gopherium/gophenberg-events.git ~/gophenberg-events
+cd ~/gophenberg-events
+~/gophenberg/dist/linux_amd64/gophenberg dev -core ~/gophenberg
+```
+
+The folder below `dist` is named after your system, such as
+`darwin_arm64`. The site runs on your own computer and keeps its data
+in SQLite, so you need no database server.
+[Run a plugin](https://github.com/gopherium/gophenberg/blob/main/docs/src/content/docs/extending/run-a-plugin.md)
+says more about the command.
 
 ## What it answers
 
-Reserve 3 seats, then read how many seats are reserved for the event:
+While the site runs, reserve 3 seats in a second terminal, then read
+how many seats are reserved for the event:
 
 ```sh
 curl -i -X POST http://localhost:8081/api/plugins/events/reservations -H 'Content-Type: application/json' -d '{"event":"gophercon","seats":3}'
